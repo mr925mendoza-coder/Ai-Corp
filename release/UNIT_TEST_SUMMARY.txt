@@ -1,0 +1,3 @@
+Command: bash ./gradlew --no-daemon clean testDebugUnitTest lintDebug assembleDebug
+Result: BUILD SUCCESSFUL
+Unit test task: testDebugUnitTest completed successfully.

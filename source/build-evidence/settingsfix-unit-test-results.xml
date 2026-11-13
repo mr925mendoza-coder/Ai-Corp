@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-05T18:27:39.948Z" hostname="f48463399f36" time="0.247">
+  <properties/>
+  <testcase name="parserReadsValidJsonHandoffBlock" classname="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" time="0.099"/>
+  <testcase name="pendingStateSurvivesStoreRecreationAndClears" classname="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" time="0.105"/>
+  <testcase name="parserRejectsMalformedOrMissingEnvelope" classname="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" time="0.012"/>
+  <testcase name="parserNormalizesFlatGeminiReturnShape" classname="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" time="0.019"/>
+  <testcase name="approvedImageDataUriIsWrittenAsBinaryAttachment" classname="com.aicorp.studio.capture.handoff.HandoffStoreAndParserTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

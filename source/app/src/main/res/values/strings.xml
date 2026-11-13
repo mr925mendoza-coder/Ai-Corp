@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI CORP</string>
+    <string name="a11y_description">AI Corp assisted app session. Reads visible labelled controls and performs only user-directed actions.</string>
+    <string name="autopilot_service_description">When you start Autopilot, AI CORP reads visible screens in selected agent apps, enters your task, sends it, and captures the on-screen response. You can stop the run at any time.</string>
+</resources>

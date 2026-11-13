@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Package IDs verified against the Google Play listings 2026-11-13: Muse = com.facebook.aura, Manus = tech.butterfly.app. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:notificationTimeout="100"
+    android:packageNames="com.openai.chatgpt,com.anthropic.claude,com.google.android.apps.bard,com.facebook.aura,tech.butterfly.app"
+    android:description="@string/autopilot_service_description" />
