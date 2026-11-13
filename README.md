@@ -1,6 +1,37 @@
 # Ai-Corp
 Ai Corp is an Android app that turns one phone into a full AI build studio. You give it an idea; it runs the whole river itself: Tepeu, Gemini, ChatGPT, Claude, Muse, and Manus. It carries every handoff between the AI apps itself and returns a finished product: APK, source files, walkthrough.
+# Ai Corp — complete breakdown of what the app does
 
+**What it is:** An Android app that turns one phone into a full AI software studio. You give it one thing — the initial idea — and the app runs the whole build for you, start to finished product, using the AI apps already installed on the phone. No API keys for standard operations: Ai Corp works through the same human interface you do.
+
+**The workspace:** On first launch you pick a folder and the app sets up its own private workspace — `tasks`, `inbox`, `outbox`, `handoffs`, `audit`, `releases`, `src`. One file, `current_state.json`, is the single source of truth for where every job stands. Every mission is tracked through ten states: created, ready, dispatched, submitted, processing, completed, retrieved, integrated, failed, requires attention.
+
+**Tepeu — the on-device agent:** Inside the app lives one unified identity, **Tepeu**, with four capabilities in one office:
+- **Architect chat** — where your idea goes in and gets framed
+- **SuperViz** — camera and vision: it sees through the phone's camera, and through screen sharing it can see the screen it's working on
+- **PonyX** — the courier and mailroom: carries work out to the AI apps and carries their returns back. It transports only; it never decides anything
+- **Autopilot** — the hands: it operates the other apps' screens the way a person does
+
+**The river — the build pipeline:** Every job flows through the same stations, in this order:
+1. **Gemini — Intake:** takes your idea in and frames the brief
+2. **ChatGPT — Architect:** designs the build. This is the one place the look and logo get checked — once — then they're sealed and locked for the whole run
+3. **Gemini ⇄ Muse — the Mill:** the two build and refine the work back and forth
+4. **The Sift:** Claude gets the attempt at filtering the work — if his app refuses or closes without returning, the app records that and the Gemini + Muse fallback opens automatically
+5. **Muse — Check:** the built work is compared against what the sift approved
+6. **Manus — Builder:** produces the final build
+7. **Finished product:** a working APK, the source files, and a plain-language walkthrough, placed on the shelf
+
+Four floodgates guard the flow — the mill's exit, the sift, the check after the sift, and final delivery. A failed gate doesn't stop the line and never asks you to approve anything; the work loops back around automatically. Your only input is the idea at the start. The only taps you ever make are the ones Android itself forces a finger for.
+
+**How it carries the work — the automated sneaker net:** The app packages each job as an envelope with a context pack and a routing slip, then delivers it into the next AI app through that app's own screen. Autopilot reads the screen the way the system exposes it — a skeleton of labeled parts — finds the right control by its label, taps, types, scrolls, then re-reads the screen to verify the action actually happened. When an agent finishes, the return leg is one motion: the app watches for the return, recognizes it by its return name, picks it up, and verifies the file is really in hand on disk before anything counts as delivered. A notification by itself never advances the work. Replies it harvests — by finding each app's Copy control, re-reading fresh screens, scrolling both directions, and verifying the copied payload — are saved as files, so the record never depends on the clipboard surviving.
+
+**What you get out:** A finished, polished product — the APK, the zips, and a plain-language README/walkthrough explaining what was built — with the full audit trail of every handoff kept in the workspace.
+
+**Where it stands, straight:** The current build line runs on your phone. Baselines are split by part: v0.8.3 is where the reasoning works right, v0.8.6 is where screen sharing finally worked; v0.8.7 is the safe rollback that keeps the 8.6 eyes on the original request path. Still owed: a full return-leg pickup proven end-to-end on a real return, and the Muse and Manus package IDs confirmed on the device — those two are still marked as guesses in the code.
+
+You're right — I left out the engine. That's on me. Fixed — the whole document, how it works included:
+
+# Ai Corp — what it is and exactly how it works
 
 **What it is:** An Android app that turns one phone into a full AI software studio. You give it one thing — the initial idea — and the app runs the whole build itself, start to finished product, by operating the AI apps already installed on the phone (ChatGPT, Gemini, Claude, Muse, Manus). No API keys for standard operations: Ai Corp enters those apps through the same human interface a person uses — and the way it does that is the engine of the whole app, below.
 
@@ -54,6 +85,22 @@ Your only input is the initial idea. No stage asks your approval; the fleet abso
 
 ## Where it stands, straight
 
-The current build line runs on Mar's phone. Baselines are split by part: v0.8.3 is where the reasoning works right, v0.8.6 is where screen sharing finally worked, v0.8.7 is the safe rollback keeping the 8.6 eyes on the original request path. The agent package IDs are confirmed from the Google Play listings (2026-11-13): **Muse = `com.facebook.aura`**, **Manus = `tech.butterfly.app`** — the code previously carried two wrong values (`com.facebook.stella`, `im.manus.app`), corrected in this snapshot. Still owed: a full return-leg pickup proven end-to-end on a real return.
+The current build line runs on Mar's phone. Baselines are split by part: v0.8.3 is where the reasoning works right, v0.8.6 is where screen sharing finally worked, v0.8.7 is the safe rollback keeping the 8.6 eyes on the original request path. Still owed: a full return-leg pickup proven end-to-end on a real return, and the Muse and Manus package IDs confirmed on the device — those two are still marked in the code as device-dependent guesses.
 
 Copyright © 2026 Mario Ruiz Mendoza — Aztlan Digital Media. Licensed under the Apache License, Version 2.0 — see `LICENSE` and `NOTICE`.
+
+Got both. And you were right to call it — I checked the code itself: the "guesses" weren't just unconfirmed, they were **wrong**. The config in the build right now reads `com.facebook.stella` for Muse and `im.manus.app` for Manus. Neither package exists on your phone, so those two drivers have been aiming at nothing. I repeated the builder's "guess" framing instead of checking a checkable fact — that's on the checker.
+
+The real ones, verified off the Google Play listings themselves:
+
+Muse:
+```
+com.facebook.aura
+```
+
+Manus:
+```
+tech.butterfly.app
+```
+
+Already patched into the staged repo snapshot — config, manifest, and README — so the first commit carries the corrected IDs. The same two-string fix has to go into the live v0.8.x tree on Manus's bench; it's the identical change.
